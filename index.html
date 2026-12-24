@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mimi's Christmas Case</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(#0b1d3a,#123524);color:#fff8ee;font:17px/1.5 Georgia,serif;display:flex;justify-content:center;align-items:center}
+main{max-width:420px;width:100%;padding:24px;box-sizing:border-box;text-align:center;position:relative;z-index:1}
+h1{color:#ffd56b;font-size:1.6rem}.big{font-size:4rem}
+button,input{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:12px;border:2px solid #ffd56b}
+button{background:#a4161a;color:#fff;cursor:pointer}input{background:#fff;color:#222;text-align:center}
+#msg{min-height:3em;color:#ffd56b}.s{position:fixed;top:-20px;pointer-events:none;animation:f linear infinite}
+@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+</style></head><body><main id="m"></main>
+<script>
+const m=document.getElementById('m');
+function bg(n){const g='linear-gradient(rgba(5,15,30,.65),rgba(5,15,30,.65))';document.body.style.background=n?`${g},url("${n}.jpeg") center/cover fixed, linear-gradient(#0b1d3a,#123524)`:''}
+function snow(c,n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='s';s.textContent=c[i%c.length];s.style.left=Math.random()*97+'vw';s.style.animationDuration=5+Math.random()*7+'s';s.style.animationDelay=-Math.random()*9+'s';document.body.appendChild(s)}}
+function page(icon,title,text){m.innerHTML=`<div class="big">${icon}</div><h1>${title}</h1><p>${text}</p>`}
+function btn(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;m.appendChild(b);return b}
+function say(t){let p=document.getElementById('msg');if(!p){p=document.createElement('p');p.id='msg';m.appendChild(p)}p.textContent=t}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function ask(icon,title,text,ok,hint,next){page(icon,title,text);const i=document.createElement('input');i.placeholder='Your answer';m.appendChild(i);
+const go=()=>ok.includes(norm(i.value))?next():say('Not quite, detective. Hint: '+hint);
+i.onkeydown=e=>{if(e.key==='Enter')go()};btn('Check',go)}
+function choice(icon,title,text,opts,right,wrong,next){page(icon,title,text);opts.forEach((o,k)=>btn(o,()=>k===right?next():say(wrong)))}
+function clue(t,next){page('🔎','Clue found!',t);btn('Continue',next)}
+const start=()=>{bg('home');page('🎄','The Case of the Stolen Gift','Detective Mimi, it is almost Christmas and your present has vanished. Only you can solve this.');btn('Take the case 🕵️',q4)};
+const q4=()=>{bg('hunger');choice('🏹','Witness: Katniss','"I will only talk if you know which district I come from."',['District 1','District 7','District 12'],2,'Katniss lowers her eyes. Try again.',q5)};
+const q5=()=>{bg('stranger');choice('🔦','Witness: Eleven','"Bring me my favourite food and I will help."',['Pizza','Eggo waffles','Sushi'],1,'Eleven is not impressed. Try again.',q6)};
+const q6=()=>{bg('mentalist');choice('🍵','Witness: Patrick Jane','"I already know who did it. Pour me my favourite drink and I might tell you."',['Coffee','Tea','Hot chocolate'],1,'Jane smiles. He knew you would get that wrong. Try again.',q7)};
+const q7=()=>{bg('dandadan');choice('👽','Witness: Momo and Okarun','"Momo believes in ghosts. What does Okarun believe in at the start?"',['Aliens','Vampires','Dragons'],0,'Turbo Granny laughs at you. Try again.',q8)};
+const q8=()=>{bg('gachiakuta');choice('🧤','Witness: Rudo','"I was blamed for something I did not do. Where did they throw me?"',['The Pit','The Sea','The Moon'],0,'Rudo glares at you. Try again.',()=>clue('Every witness agrees: the thief is someone who knows you very well.',accuse))};
+const accuse=()=>{bg('home');choice('🚨','Who stole the gift?','The thief knows you well and knows what you watch.',['🎅 Santa','🧝 The grumpy elf','👵 Turbo Granny','🙋 The one who made this game'],3,'They have an alibi and they are very offended. Think again!',end)};
+function end(){bg('end');snow(['🎉','✨','🎁'],30);page('🎁','Case closed. It was me!','I stole your gift so you would have to remember our best moments to get it back.<br><br>Dear Mimi,<br>I still listen to the beginning audio every day.<br><br>Merry Christmas! 🎄');
+const a=new Audio('audio.mp3');btn('▶️ Play the beginning audio',()=>a.play().catch(()=>say('The audio is not here yet.')));btn('Play again',start)}
+snow(['❄','❅'],35);start();
+</script></body></html>
